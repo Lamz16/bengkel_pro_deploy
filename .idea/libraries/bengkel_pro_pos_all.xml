@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="bengkel-pro-pos-all">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/bengkel-pro-pos-all.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

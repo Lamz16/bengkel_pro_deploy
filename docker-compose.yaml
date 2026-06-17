@@ -1,0 +1,42 @@
+services:
+
+  api:
+    build: .
+
+    container_name: bengkelpro-api
+
+    ports:
+      - "8080:8080"
+
+    depends_on:
+      - postgres
+
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: workshoppro
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+
+    restart: always
+
+  postgres:
+    image: postgres:16
+
+    container_name: bengkelpro-db
+
+    ports:
+      - "5432:5432"
+
+    environment:
+      POSTGRES_DB: workshoppro
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: always
+
+volumes:
+  postgres_data:
